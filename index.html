@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Guide to Understanding and Teaching the Bible</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+
+      body {
+          background: linear-gradient(135deg, #0c1445 0%, #1a237e 30%, #283593 70%, #3949ab 100%);
+          color: #e0e0ff;
+          line-height: 1.6;
+          min-height: 100vh;
+          padding: 15px;
+          position: relative;
+          overflow-x: hidden;
+      }
+
+
+      body::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: radial-gradient(circle at 10% 20%, rgba(63, 81, 181, 0.2) 0%, rgba(13, 19, 76, 0) 40%);
+          z-index: -1;
+      }
+
+
+      .container {
+          max-width: 800px;
+          margin: 0 auto;
+      }
+
+
+      header {
+          text-align: center;
+          padding: 30px 15px;
+          position: relative;
+          margin-bottom: 20px;
+      }
+
+
+      .logo {
+          font-size: 2rem;
+          margin-bottom: 10px;
+          color: #bb86fc;
+      }
+
+
+      h1 {
+          font-size: 2.5rem;
+          margin-bottom: 15px;
+          text-shadow: 0 0 10px rgba(187, 134, 252, 0.5);
+          background: linear-gradient(to right, #e0e0ff, #bb86fc);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          letter-spacing: 1px;
+      }
+
+
+      .subtitle {
+          font-size: 1.2rem;
+          max-width: 800px;
+          margin: 0 auto 20px;
+          color: #bbdefb;
+          font-weight: 300;
+      }
+
+
+      .intro {
+          background: rgba(25, 33, 104, 0.6);
+          border-radius: 15px;
+          padding: 20px;
+          margin: 20px auto;
+          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+          border: 1px solid rgba(187, 134, 252, 0.2);
+          backdrop-filter: blur(10px);
+      }
+
+
+      .intro p {
+          font-size: 1.1rem;
+          margin-bottom: 15px;
+          text-align: center;
+      }
+
+
+      .modules {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          margin-top: 30px;
+      }
+
+
+      .module {
+          background: rgba(25, 33, 104, 0.6);
+          border-radius: 15px;
+          padding: 20px;
+          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+          border: 1px solid rgba(187, 134, 252, 0.2);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          backdrop-filter: blur(10px);
+      }
+
+
+      .module:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+          border-color: rgba(187, 134, 252, 0.4);
+      }
+
+
+      .module-header {
+          display: flex;
+          align-items: center;
+          margin-bottom: 15px;
+          padding-bottom: 10px;
+          border-bottom: 1px solid rgba(187, 134, 252, 0.3);
+      }
+
+
+      .module-number {
+          background: linear-gradient(135deg, #5c6bc0, #3949ab);
+          width: 45px;
+          height: 45px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.3rem;
+          font-weight: bold;
+          margin-right: 12px;
+          box-shadow: 0 0 10px rgba(92, 107, 192, 0.5);
+          flex-shrink: 0;
+      }
+
+
+      .module-title {
+          font-size: 1.6rem;
+          color: #bbdefb;
+      }
+
+
+      .module-subtitle {
+          font-size: 1rem;
+          color: #9fa8da;
+          margin-top: 3px;
+          font-style: italic;
+      }
+
+
+      .questions {
+          margin-top: 15px;
+      }
+
+
+      .question {
+          background: rgba(30, 39, 119, 0.4);
+          border-radius: 10px;
+          padding: 15px;
+          margin-bottom: 15px;
+          border-left: 3px solid #5c6bc0;
+      }
+
+
+      .question-title {
+          font-size: 1.1rem;
+          margin-bottom: 10px;
+          color: #bbdefb;
+          display: flex;
+          align-items: flex-start;
+      }
+
+
+      .question-title i {
+          margin-right: 8px;
+          color: #bb86fc;
+          margin-top: 3px;
+      }
+
+
+      footer {
+          text-align: center;
+          padding: 30px 15px;
+          margin-top: 40px;
+          color: #9fa8da;
+          font-size: 0.9rem;
+          border-top: 1px solid rgba(187, 134, 252, 0.2);
+      }
+
+
+      /* Mobile-first media queries */
+      @media (max-width: 768px) {
+          body {
+              padding: 12px;
+          }
+         
+          header {
+              padding: 25px 10px;
+          }
+         
+          h1 {
+              font-size: 2.2rem;
+          }
+        
+          .subtitle {
+              font-size: 1.1rem;
+          }
+        
+          .intro {
+              padding: 18px;
+          }
+        
+          .intro p {
+              font-size: 1rem;
+          }
+        
+          .module {
+              padding: 18px;
+          }
+        
+          .module-header {
+              flex-direction: column;
+              align-items: flex-start;
+          }
+        
+          .module-number {
+              margin-bottom: 10px;
+          }
+        
+          .module-title {
+              font-size: 1.5rem;
+          }
+      }
+
+
+      @media (max-width: 480px) {
+          body {
+              padding: 10px;
+          }
+         
+          header {
+              padding: 20px 8px;
+          }
+         
+          h1 {
+              font-size: 1.8rem;
+          }
+        
+          .subtitle {
+              font-size: 1rem;
+          }
+        
+          .logo {
+              font-size: 1.8rem;
+          }
+        
+          .intro {
+              padding: 15px;
+              margin: 15px auto;
+          }
+        
+          .intro p {
+              font-size: 0.95rem;
+          }
+        
+          .modules {
+              gap: 15px;
+              margin-top: 20px;
+          }
+        
+          .module {
+              padding: 15px;
+          }
+        
+          .module-title {
+              font-size: 1.4rem;
+          }
+        
+          .module-subtitle {
+              font-size: 0.9rem;
+          }
+        
+          .question {
+              padding: 12px;
+          }
+        
+          .question-title {
+              font-size: 1rem;
+          }
+        
+          footer {
+              padding: 25px 10px;
+              font-size: 0.8rem;
+          }
+      }
+     
+      /* Additional mobile enhancements */
+      @media (max-width: 360px) {
+          h1 {
+              font-size: 1.6rem;
+          }
+         
+          .module-title {
+              font-size: 1.3rem;
+          }
+         
+          .question-title {
+              font-size: 0.95rem;
+          }
+      }
+  </style>
+</head>
+<body>
+  <div class="container">
+      <header>
+          <div class="logo">
+              <i class="fas fa-bible"></i>
+          </div>
+          <h1>A Guide to Understanding and Teaching the Bible</h1>
+          <p class="subtitle">Equipping Teachers of God's Word Through the King James Version</p>
+      </header>
+
+
+      <section class="intro">
+          <p>Hello! Think of this as a guide to help you become a skilled and confident teacher of the Bible, specifically using the King James Version (KJV). The goal is to take you from the very basics of understanding the Bible to eventually mentoring others to do the same. This journey is about more than just learning facts; it's about gaining wisdom and developing a passion for helping others.</p>
+      </section>
+
+
+      <div class="modules">
+          <!-- Module 1 -->
+          <div class="module">
+              <div class="module-header">
+                  <div class="module-number">1</div>
+                  <div>
+                      <h2 class="module-title">Getting Started</h2>
+                      <p class="module-subtitle">Beginner Level</p>
+                  </div>
+              </div>
+              <div class="questions">
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-book"></i>
+                          <span>Understanding the Bible's Structure</span>
+                      </div>
+                      <p>Learn how the Bible is organized. What's the difference between the Old and New Testaments? What are the main sections in each part (like the Pentateuch, Gospels, or Epistles), and what is the general purpose of each section?</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-calendar-alt"></i>
+                          <span>A 30-Day Reading Plan</span>
+                      </div>
+                      <p>Get a simple reading plan to see the big picture of the Bible's story. This plan will guide you through key chapters in books like Genesis, Exodus, Isaiah, John, and Acts to give you a solid overview of the main storyline.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-search"></i>
+                          <span>Learning to "Observe" the Text</span>
+                      </div>
+                      <p>Practice the first step of Bible study: observation. Using Psalm 23 as an example, you'll learn to notice what the text actually says. Who is talking? What's happening? What important words are repeated? This is about focusing only on the details found directly in the passage.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-language"></i>
+                          <span>KJV Vocabulary</span>
+                      </div>
+                      <p>Get a list of 10-15 common old-fashioned words from the King James Version (like "thee," "thou," and "verily"). You'll learn their modern English meanings and see how they are used in Bible verses.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-align-left"></i>
+                          <span>The Importance of Context</span>
+                      </div>
+                      <p>Understand why the surrounding verses and chapters are crucial for understanding a single passage. For example, see how reading Psalm 1 and Psalm 2 together gives you a much fuller meaning than reading either one alone.</p>
+                  </div>
+              </div>
+          </div>
+
+
+          <!-- Module 2 -->
+          <div class="module">
+              <div class="module-header">
+                  <div class="module-number">2</div>
+                  <div>
+                      <h2 class="module-title">Leading a Group</h2>
+                      <p class="module-subtitle">Intermediate Level</p>
+                  </div>
+              </div>
+              <div class="questions">
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-question-circle"></i>
+                          <span>Asking Good Questions</span>
+                      </div>
+                      <p>Learn how to create questions that spark real conversation. Using John, Chapter 3, you'll practice writing questions that go beyond simple "yes" or "no" answers and encourage people to think and share their own perspectives.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-users"></i>
+                          <span>How to Lead a Small Group</span>
+                      </div>
+                      <p>Get a simple, one-page guide on how to run a small group Bible study. It will include tips on how to start the meeting, manage time, deal with awkward silences, and end with a prayer.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-comments"></i>
+                          <span>Keeping the Discussion on Track</span>
+                      </div>
+                      <p>What do you do when the conversation gets sidetracked by personal complaints or arguments? You'll get three different strategies, with sample scripts, on how to politely and respectfully bring the discussion back to the Bible passage.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-book-open"></i>
+                          <span>Learning to "Interpret" the Text</span>
+                      </div>
+                      <p>Move on to the next step of Bible study: interpretation. Using the Parable of the Sower in Matthew 13, you'll learn how to ask questions that help you understand what the text means. You'll also see how Jesus' own explanation of the parable helps us interpret it correctly.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-pray"></i>
+                          <span>Leading Prayer Time</span>
+                      </div>
+                      <p>Learn a simple way to close your study with prayer. This includes how to smoothly transition from the lesson to prayer, invite people to share prayer requests without making them feel pressured, and offer a closing prayer that connects to the theme of the study.</p>
+                  </div>
+              </div>
+          </div>
+
+
+          <!-- Module 3 -->
+          <div class="module">
+              <div class="module-header">
+                  <div class="module-number">3</div>
+                  <div>
+                      <h2 class="module-title">Becoming a Teacher</h2>
+                      <p class="module-subtitle">Advanced Level</p>
+                  </div>
+              </div>
+              <div class="questions">
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-chalkboard-teacher"></i>
+                          <span>Creating a Lesson Plan</span>
+                      </div>
+                      <p>Learn how to structure a 45-minute Bible lesson. Using Romans 8:28-39, you'll get a template that includes an introduction to grab people's attention, questions for observation, points for interpretation (including cross-references to other scriptures), and ideas for practical application.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-history"></i>
+                          <span>Understanding Historical Context</span>
+                      </div>
+                      <p>Discover why the history and culture behind a Bible story are so important. Using the story of the Good Samaritan, you'll learn about the conflict between Jews and Samaritans and see how that historical background completely changes the story's impact.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-question"></i>
+                          <span>Answering Tough Questions</span>
+                      </div>
+                      <p>Prepare for challenging questions that might come up during a study. You'll get a list of tough questions from the book of Job (like, "Why do good people suffer?") and receive a thoughtful, biblically-based starting point for how to answer them honestly.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-hands-helping"></i>
+                          <span>Learning to "Apply" the Text</span>
+                      </div>
+                      <p>The final step of Bible study is application. After studying the instructions in Philippians 4:4-9, you'll learn to create practical questions that challenge people to apply these truths to their everyday lives—in their thoughts, at work, and in their relationships.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-tools"></i>
+                          <span>Using Bible Study Tools</span>
+                      </div>
+                      <p>Learn how to use helpful resources like a concordance (an index of Bible words), a Bible dictionary, and a commentary. You'll see a demonstration of how to use a concordance to do a simple word study on "grace."</p>
+                  </div>
+              </div>
+          </div>
+
+
+          <!-- Module 4 -->
+          <div class="module">
+              <div class="module-header">
+                  <div class="module-number">4</div>
+                  <div>
+                      <h2 class="module-title">Mentoring Others</h2>
+                      <p class="module-subtitle">Expert Level</p>
+                  </div>
+              </div>
+              <div class="questions">
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-graduation-cap"></i>
+                          <span>Creating a Curriculum</span>
+                      </div>
+                      <p>Design a six-week Bible study plan on the topic of "Faith." The outline will include the scripture for each week, a main theme, and a key goal for the students to achieve.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-user-friends"></i>
+                          <span>Training a New Leader</span>
+                      </div>
+                      <p>Learn how to spot a potential leader in your group and train them. This includes knowing what qualities to look for, following a simple three-month training plan, and giving helpful feedback.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-exclamation-triangle"></i>
+                          <span>Handling Doctrinal Disagreements</span>
+                      </div>
+                      <p>Get a plan for what to do if someone in your group starts promoting beliefs that conflict with core Christian teachings. You'll learn how to address the situation privately, with kindness, and by using the Bible as your guide.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-bookmark"></i>
+                          <span>Teaching a Topical Study</span>
+                      </div>
+                      <p>Learn how to teach a lesson based on a topic (like "Forgiveness") instead of a specific book of the Bible. You'll learn how to choose key verses from all over the Bible, combine their ideas, and present a unified lesson.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-medal"></i>
+                          <span>Commissioning a New Leader</span>
+                      </div>
+                      <p>Get a short, encouraging speech you can give to a new leader you have trained. This speech will emphasize the importance and privilege of teaching, using verses like 2 Timothy 2:2 as a foundation.</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+
+      <footer>
+          <p>© 2023 Biblical Teaching Ministry | Equipping Teachers of God's Word</p>
+          <p>"Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth." - 2 Timothy 2:15 (KJV)</p>
+      </footer>
+  </div>
+</body>
+</html>
